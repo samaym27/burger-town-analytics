@@ -1,0 +1,12 @@
+# Only the frontend build and its public data are uploaded.
+*
+!index.html
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!vercel.json
+!src
+!src/**
+!public
+!public/**
