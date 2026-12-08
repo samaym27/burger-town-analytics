@@ -79,10 +79,10 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
             >
               <defs>
                 <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--red)" stopOpacity=".37" />
+                  <stop offset="0%" stopColor="var(--leaf)" stopOpacity=".28" />
                   <stop
                     offset="100%"
-                    stopColor="var(--red)"
+                    stopColor="var(--leaf)"
                     stopOpacity=".03"
                   />
                 </linearGradient>
@@ -127,7 +127,7 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
                 type="linear"
                 dataKey="value"
                 isAnimationActive={false}
-                stroke="var(--red)"
+                stroke="var(--leaf)"
                 strokeWidth={2.8}
                 activeDot={{
                   fill: "var(--leaf)",

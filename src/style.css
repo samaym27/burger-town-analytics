@@ -7,6 +7,7 @@
   --red-dark: #a91522;
   --cream: #ffebd0;
   --leaf: #255136;
+  --leaf-tint: #e8f0e6;
   --bar: #c76864;
   --border: #e5d8c9;
   --muted: #695c53;
@@ -168,6 +169,7 @@ main {
 .topbar a {
   text-decoration: none;
   font-weight: 600;
+  color: var(--leaf);
 }
 .content {
   max-width: 1560px;
@@ -326,7 +328,7 @@ select {
   padding: 3px 0;
 }
 .facet-grid input {
-  accent-color: var(--red);
+  accent-color: var(--leaf);
 }
 .apply {
   margin-top: 14px;
@@ -341,8 +343,8 @@ select {
   border: 0;
   border-radius: 20px;
   padding: 5px 9px;
-  background: #fde5db;
-  color: #81242a;
+  background: var(--leaf-tint);
+  color: var(--leaf);
   font-size: 12px;
 }
 .stats {
@@ -368,7 +370,7 @@ select {
 .stats article:first-child {
   background: var(--cream);
   border-color: #eacba6;
-  color: var(--red-dark);
+  color: var(--leaf);
 }
 .metric-name {
   display: flex;
@@ -381,6 +383,7 @@ select {
 }
 .metric-name svg {
   flex-shrink: 0;
+  color: var(--leaf);
 }
 .stats article:first-child .metric-name,
 .stats article:first-child small {
@@ -483,8 +486,8 @@ select {
 .insight-icon {
   display: grid;
   place-items: center;
-  background: var(--cream);
-  color: var(--leaf);
+  background: var(--leaf);
+  color: var(--cream);
   border-radius: 9px;
   width: 34px;
   height: 34px;
