@@ -1,11 +1,15 @@
 :root {
   font-family: "Inter Variable", Inter, system-ui, sans-serif;
-  color: #1d3028;
-  background: #f5f6f2;
+  color: #302523;
+  background: #fcf8f1;
   font-synthesis: none;
-  --green: #204233;
-  --border: #dbe1d8;
-  --muted: #5c695f;
+  --red: #e31d2c;
+  --red-dark: #a91522;
+  --cream: #ffebd0;
+  --leaf: #255136;
+  --bar: #c76864;
+  --border: #e5d8c9;
+  --muted: #695c53;
 }
 * {
   box-sizing: border-box;
@@ -42,7 +46,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #cc8815;
+  outline: 3px solid var(--leaf);
   outline-offset: 3px;
 }
 button {
@@ -62,8 +66,8 @@ a svg {
   top: 0;
   align-self: start;
   height: 100vh;
-  background: #1d352d;
-  color: #eef6ec;
+  background: #bf1826;
+  color: var(--cream);
   display: flex;
   flex-direction: column;
   padding: 30px 15px 25px;
@@ -84,7 +88,7 @@ a svg {
 }
 .brand small {
   display: block;
-  color: #c1d0c3;
+  color: var(--cream);
   font-size: 12px;
   letter-spacing: 0.025em;
   margin-top: 2px;
@@ -102,17 +106,20 @@ a svg {
   text-decoration: none;
   font-size: 14px;
   font-weight: 520;
-  color: #d6e1d8;
+  color: #fff8ef;
   padding: 12px;
   border-radius: 8px;
 }
 .sidebar nav a:hover,
 .sidebar nav a.on {
-  background: #345242;
+  background: #991421;
   color: white;
 }
 .sidebar nav a.on {
-  box-shadow: inset 3px 0 #f1c96b;
+  box-shadow: inset 3px 0 var(--cream);
+}
+.sidebar a:focus-visible {
+  outline-color: var(--cream);
 }
 .sidebar nav svg {
   width: 17px;
@@ -120,18 +127,18 @@ a svg {
 }
 .side-foot {
   margin-top: auto;
-  border-top: 1px solid #496052;
+  border-top: 1px solid #e98b8f;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 18px 7px 0;
   font-size: 13px;
-  color: #d8e3d9;
+  color: #fff8ef;
 }
 .side-foot small {
   display: block;
   font-size: 12px;
-  color: #b7c9b9;
+  color: var(--cream);
   margin-top: 3px;
 }
 main {
@@ -152,11 +159,11 @@ main {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #526258;
+  color: var(--muted);
 }
 .topbar b {
   font-weight: 560;
-  color: #243b2e;
+  color: #382925;
 }
 .topbar a {
   text-decoration: none;
@@ -208,11 +215,11 @@ h1 {
   min-height: 39px;
 }
 .primary {
-  background: var(--green);
+  background: var(--red);
   color: white;
 }
 .primary:hover {
-  background: #31583c;
+  background: var(--red-dark);
 }
 .outline,
 .icon,
@@ -220,16 +227,16 @@ h1 {
 select,
 input[type="date"] {
   background: white;
-  border: 1px solid #cdd5cb;
+  border: 1px solid #cfbfb0;
 }
 .outline:hover,
 .selected,
 .pills button:hover {
-  background: #ebf1e7;
+  background: #fff1e6;
 }
 .flat {
   background: transparent;
-  color: #49614e;
+  color: var(--red-dark);
 }
 .icon {
   padding: 6px;
@@ -249,14 +256,14 @@ input[type="date"] {
 }
 .counter {
   font-size: 12px;
-  background: #dce8da;
+  background: var(--cream);
   padding: 1px 6px;
   border-radius: 4px;
 }
 .filter-panel {
   background: #fff;
-  border: 1px solid #ccd6c9;
-  box-shadow: 0 12px 38px #1a372528;
+  border: 1px solid #dbc9b9;
+  box-shadow: 0 12px 38px #48271e26;
   position: absolute;
   z-index: 5;
   top: 46px;
@@ -299,8 +306,8 @@ select {
   border-radius: 6px;
   padding: 7px;
   font-size: 14px;
-  color: #354b3a;
-  border: 1px solid #cbd4c9;
+  color: #4a3931;
+  border: 1px solid #cbbdad;
 }
 .facet-grid fieldset {
   border: 0;
@@ -319,7 +326,7 @@ select {
   padding: 3px 0;
 }
 .facet-grid input {
-  accent-color: var(--green);
+  accent-color: var(--red);
 }
 .apply {
   margin-top: 14px;
@@ -334,8 +341,8 @@ select {
   border: 0;
   border-radius: 20px;
   padding: 5px 9px;
-  background: #e3eddf;
-  color: #385a3d;
+  background: #fde5db;
+  color: #81242a;
   font-size: 12px;
 }
 .stats {
@@ -359,15 +366,15 @@ select {
   gap: 10px;
 }
 .stats article:first-child {
-  background: #244535;
-  border-color: #244535;
-  color: #fff;
+  background: var(--cream);
+  border-color: #eacba6;
+  color: var(--red-dark);
 }
 .metric-name {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #536656;
+  color: var(--muted);
   font-weight: 570;
   font-size: 13px;
   line-height: 1.38;
@@ -377,7 +384,7 @@ select {
 }
 .stats article:first-child .metric-name,
 .stats article:first-child small {
-  color: #dfeddd;
+  color: #704639;
 }
 .stats strong {
   font-size: clamp(21px, 1.9vw, 32px);
@@ -388,7 +395,7 @@ select {
 }
 .stats small {
   font-size: 12px;
-  color: #5c695f;
+  color: #695c53;
 }
 .charts {
   display: grid;
@@ -435,7 +442,7 @@ select {
   font-weight: 620;
 }
 .bar-track {
-  background: #eff2ec;
+  background: #f5e9df;
   border-radius: 10px;
   height: 6px;
 }
@@ -446,7 +453,7 @@ select {
 }
 .chart-data {
   font-size: 12px;
-  color: #58675a;
+  color: var(--muted);
   margin-top: 8px;
 }
 .chart-data div {
@@ -467,8 +474,8 @@ select {
   display: flex;
   align-items: flex-start;
   gap: 13px;
-  background: #faf1d9;
-  border: 1px solid #e9dbb8;
+  background: #fff4e2;
+  border: 1px solid #eddbbf;
   border-radius: 12px;
   margin: 16px 0;
   padding: 15px 19px;
@@ -476,8 +483,8 @@ select {
 .insight-icon {
   display: grid;
   place-items: center;
-  background: #f2dfaa;
-  color: #76571b;
+  background: var(--cream);
+  color: var(--leaf);
   border-radius: 9px;
   width: 34px;
   height: 34px;
@@ -486,7 +493,7 @@ select {
 .insight-title {
   font-size: 13px;
   font-weight: 700;
-  color: #77571c;
+  color: var(--leaf);
 }
 .insight p {
   font-size: 15px;
@@ -496,7 +503,7 @@ select {
 .insight details {
   font-size: 12px;
   margin-top: 5px;
-  color: #5c553f;
+  color: #614b37;
 }
 .insight details p {
   font-size: 13px;
@@ -528,10 +535,10 @@ td:first-child {
   padding-left: 20px;
 }
 th {
-  background: #f3f5f0;
+  background: #faf3e9;
   border-block: 1px solid var(--border);
   font-size: 12px;
-  color: #546456;
+  color: var(--muted);
   font-weight: 600;
 }
 th button {
@@ -546,7 +553,7 @@ th button {
   padding: 2px;
 }
 td {
-  border-bottom: 1px solid #e9ece6;
+  border-bottom: 1px solid #efe5d8;
   font-variant-numeric: tabular-nums;
 }
 td:first-child {
@@ -554,7 +561,7 @@ td:first-child {
 }
 td small {
   font-weight: 400;
-  color: #657268;
+  color: var(--muted);
   display: block;
   font-size: 12px;
   margin-top: 2px;
@@ -562,7 +569,7 @@ td small {
 .pager {
   padding: 10px 18px;
   font-size: 12px;
-  color: #637066;
+  color: var(--muted);
 }
 .pager > div {
   display: flex;
@@ -573,7 +580,7 @@ td small {
   justify-content: space-between;
   gap: 8px;
   margin-top: 18px;
-  color: #637066;
+  color: var(--muted);
   font-size: 12px;
 }
 .empty,
@@ -699,6 +706,9 @@ td small {
     padding: 6px;
     font-size: 12px;
   }
+  .sidebar a:focus-visible {
+    outline-color: var(--cream);
+  }
   .sidebar nav svg {
     width: 14px;
   }
@@ -806,10 +816,97 @@ td small {
   gap: 6px;
 }
 .range-note {
-  color: #5c695f;
+  color: #695c53;
   font-size: 12px;
   margin-top: 12px;
 }
 .chart-data {
   margin-top: 5px;
+}
+
+.account-shell {
+  max-width: 660px;
+  margin: clamp(16px, 5vh, 70px) auto;
+  padding: 16px;
+}
+.account-shell .back,
+.account-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 650;
+}
+.account-shell .back {
+  margin-bottom: 15px;
+  color: var(--red-dark);
+}
+.account-card {
+  padding: clamp(18px, 4vw, 36px);
+}
+.account-brand {
+  margin-bottom: 20px;
+  color: var(--leaf);
+}
+.account-card h1 {
+  font-size: 36px;
+}
+.account-card h2 {
+  font-size: 19px;
+  margin: 24px 0 10px;
+}
+.account-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.account-card .who {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 16px 0;
+}
+.account-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.account-card li,
+.account-card li form,
+.save-form > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.account-card li {
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+.account-card li > a {
+  flex: 1;
+  color: var(--red-dark);
+  overflow-wrap: anywhere;
+}
+.account-card input {
+  padding: 10px 12px;
+  border: 1px solid #b5a698;
+  border-radius: 7px;
+  min-width: 0;
+  flex: 1;
+}
+.save-form {
+  padding: 16px;
+  border-radius: 9px;
+  background: #fff4e2;
+}
+.save-form label {
+  font-weight: 650;
+}
+.save-form p {
+  margin: 4px 0 10px;
+}
+.account-card [role="alert"] {
+  color: var(--red-dark);
+  margin-top: 12px;
 }

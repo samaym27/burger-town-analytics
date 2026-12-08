@@ -79,13 +79,17 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
             >
               <defs>
                 <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#4f8a66" stopOpacity=".37" />
-                  <stop offset="100%" stopColor="#4f8a66" stopOpacity=".03" />
+                  <stop offset="0%" stopColor="var(--red)" stopOpacity=".37" />
+                  <stop
+                    offset="100%"
+                    stopColor="var(--red)"
+                    stopOpacity=".03"
+                  />
                 </linearGradient>
               </defs>
               <CartesianGrid
                 vertical={false}
-                stroke="#e4e7e0"
+                stroke="var(--border)"
                 strokeDasharray="3 5"
               />
               <XAxis
@@ -100,7 +104,7 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
                 }
                 minTickGap={22}
                 tickMargin={10}
-                tick={{ fontSize: 11, fill: "#637066" }}
+                tick={{ fontSize: 11, fill: "var(--muted)" }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -110,7 +114,7 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
                     .replace(/\.0(?= )/, "")
                     .replaceAll(" ", "")
                 }
-                tick={{ fontSize: 10, fill: "#637066" }}
+                tick={{ fontSize: 10, fill: "var(--muted)" }}
                 axisLine={false}
                 tickLine={false}
                 width={55}
@@ -123,8 +127,13 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
                 type="linear"
                 dataKey="value"
                 isAnimationActive={false}
-                stroke="#327151"
+                stroke="var(--red)"
                 strokeWidth={2.8}
+                activeDot={{
+                  fill: "var(--leaf)",
+                  stroke: "white",
+                  strokeWidth: 2,
+                }}
                 fill="url(#fill)"
                 dot={points.length === 1}
               />
@@ -166,7 +175,7 @@ export default function Charts({ r, f }: { r: Result; f: Filters }) {
                 <i
                   style={{
                     width: (v / (outlets[0][1] || 1)) * 100 + "%",
-                    background: i === 0 ? "#376448" : "#99b69a",
+                    background: i === 0 ? "var(--red-dark)" : "var(--bar)",
                   }}
                 />
               </div>
