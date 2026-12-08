@@ -31,7 +31,7 @@ The input is a fixed Excel export. Python streams it into SQLite once, validates
 
 React loads a small overview first. Changing a filter fetches the required monthly aggregates, and a Web Worker filters them off the UI thread. The worker reuses files already fetched during the session. A first full-year filter downloads all 13 calendar-month files. For a continuously changing dataset, a database-backed query API would make more sense.
 
-The seven AI-written notes describe the full period for the network and for individual outlets. Their figures and rankings are checked against SQL. Other filter combinations show a calculated insight. Anyone can explore or export data. Signing in lets a user save and reopen filter presets. [Saved views implementation](accounts/README.md)
+The seven AI-written notes describe the full period for the network and for individual outlets. Their figures and rankings are checked against SQL. Other filter combinations show a calculated insight. Anyone can explore or export data. Save a preset on the current device, or sign in with Google to reopen, rename and delete presets across devices. [Saved views implementation](accounts/README.md)
 
 ## Rebuild and verify
 
@@ -53,7 +53,7 @@ npm run build
 npm run test:browser
 ```
 
-Browser tests use Playwright with Chrome. Set `CHROME_CHANNEL=msedge` for Edge or `DASHBOARD_URL` to test a live deployment. They check the CSV contents, shared links, keyboard filters and mobile layout. Account tests cover two simulated users and preset ownership.
+Browser tests use Playwright with Chrome. Set `CHROME_CHANNEL=msedge` for Edge or `DASHBOARD_URL` to test a live deployment. They check the CSV contents, shared links, keyboard filters and mobile layout. Account tests cover two devices for the same Google identity, isolation between users, session revocation and conflicting edits.
 
 ## Deployment and performance
 

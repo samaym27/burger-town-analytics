@@ -1,4 +1,4 @@
-# Only the frontend build and its public data are uploaded.
+# Deployment sources and aggregated public data.
 *
 !index.html
 !package.json
@@ -10,3 +10,7 @@
 !src/**
 !public
 !public/**
+!api
+!api/**
+!accounts
+!accounts/service.mjs

@@ -33,8 +33,7 @@ import {
   type Result,
 } from "./analytics";
 const Charts = lazy(() => import("./Charts"));
-const accounts =
-  "https://burger-town-views-samay.quartzmarmalade.chatgpt.site/";
+const SavedViews = lazy(() => import("./SavedViews"));
 function Dashboard({ m }: { m: Manifest }) {
   const [f, setF] = useState(() =>
     decode(new URLSearchParams(location.search), m),
@@ -134,11 +133,16 @@ function Dashboard({ m }: { m: Manifest }) {
         [Layers, "Line items", number(r.lines), "Matching records"],
       ] as const)
     : [];
-  const accountQuery = new URLSearchParams({ view: encode(f, m).toString() });
-  if (location.origin === "https://burger-town-analytics.vercel.app") {
-    accountQuery.set("site", "vercel");
-  }
-  const bookmark = accounts + "?" + accountQuery.toString();
+  const onPages = location.hostname === "samaym27.github.io";
+  const accountQuery = new URLSearchParams({
+    account: "1",
+    view: encode(f, m).toString(),
+  });
+  if (onPages) accountQuery.set("site", "pages");
+  const bookmark =
+    (onPages ? "https://burger-town-analytics.vercel.app/" : "./") +
+    "?" +
+    accountQuery;
   return (
     <div className="app">
       <a className="skip" href="#overview">
@@ -273,7 +277,13 @@ function App() {
       .catch(() => setError(true));
   }, []);
   return m ? (
-    <Dashboard m={m} />
+    new URLSearchParams(location.search).get("account") === "1" ? (
+      <Suspense fallback={<main className="boot">Loading saved views…</main>}>
+        <SavedViews m={m} />
+      </Suspense>
+    ) : (
+      <Dashboard m={m} />
+    )
   ) : (
     <main className="boot">
       {error ? (

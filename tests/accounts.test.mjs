@@ -1,92 +1,158 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import api from "../accounts/worker.js";
-test("guest and two distinct owners can only operate within their own account", async () => {
-  const objects = new Map();
-  const BUCKET = {
-    put: async (k, data, o) => {
-      objects.set(k, {
-        customMetadata: o.customMetadata,
-        etag: "v",
-        json: async () => JSON.parse(data),
-        key: k,
-      });
-      return true;
+import { accountHandler } from "../accounts/service.mjs";
+
+function setup() {
+  const files = new Map();
+  const storage = {
+    async read(k) {
+      return structuredClone(files.get(k));
     },
-    get: async (k) => objects.get(k),
-    delete: async (k) => objects.delete(k),
-    list: async ({ prefix }) => ({
-      objects: [...objects.values()].filter((v) => v.key.startsWith(prefix)),
-    }),
+    async write(k, data, { ifMatch }) {
+      const existing = files.get(k);
+      if (existing && existing.etag !== ifMatch)
+        throw Object.assign(new Error("Stale"), {
+          name: "BlobPreconditionFailedError",
+        });
+      const entry = {
+        data: structuredClone(data),
+        etag: String(Number(existing?.etag || 0) + 1),
+      };
+      files.set(k, entry);
+      return entry;
+    },
+    async remove(k) {
+      files.delete(k);
+    },
   };
-  const call = (user, values, origin = "https://example.test") =>
-    api.fetch(
-      new Request("https://example.test/", {
-        method: values ? "POST" : "GET",
+  const audience = "test.apps.googleusercontent.com";
+  const app = accountHandler({
+    storage,
+    clientId: audience,
+    async verify(credential, aud) {
+      assert.equal(aud, audience);
+      const [sub, nonce] = credential.split(":");
+      if (sub === "invalid") throw Error("Invalid ID token");
+      return { sub, nonce, email: sub + "@example.test", email_verified: true };
+    },
+  });
+  const call = async (body, cookies = "", origin = "https://example.test") => {
+    const res = {
+      statusCode: 0,
+      headers: {},
+      setHeader(k, v) {
+        this.headers[k] = v;
+      },
+      status(s) {
+        this.statusCode = s;
+        return this;
+      },
+      json(v) {
+        this.data = v;
+        return this;
+      },
+    };
+    await app(
+      {
+        method: body ? "POST" : "GET",
+        body,
         headers: {
-          ...(user ? { "oai-authenticated-user-id": user } : {}),
+          host: "example.test",
           origin,
+          cookie: cookies,
+          "content-type": "application/json",
         },
-        body: values ? new URLSearchParams(values) : undefined,
-      }),
-      { BUCKET },
+      },
+      res,
     );
-  assert.equal((await call("", { op: "create" })).status, 401);
+    return res;
+  };
+  async function signIn(sub) {
+    const initial = await call();
+    const nonce = initial.data.nonce;
+    const res = await call(
+      { action: "login", credential: sub + ":" + nonce },
+      initial.headers["Set-Cookie"][0].split(";")[0],
+    );
+    assert.equal(res.statusCode, 200);
+    assert.match(
+      res.headers["Set-Cookie"][0],
+      /Secure; HttpOnly; SameSite=Lax/,
+    );
+    return res.headers["Set-Cookie"][0].split(";")[0];
+  }
+  return { call, signIn };
+}
+
+test("rejects invalid Google credentials, mismatched nonces, guest writes and cross-origin writes", async () => {
+  const { call } = setup();
+  const initial = await call();
+  const nonceCookie = initial.headers["Set-Cookie"][0].split(";")[0];
   assert.equal(
     (
       await call(
-        "one",
-        { op: "create", name: "Lunch", query: "kind=Delivery" },
-        "https://other.test",
+        { action: "login", credential: "invalid:" + initial.data.nonce },
+        nonceCookie,
       )
-    ).status,
+    ).statusCode,
+    401,
+  );
+  assert.equal(
+    (await call({ action: "login", credential: "a:wrong" }, nonceCookie))
+      .statusCode,
+    401,
+  );
+  assert.equal((await call({ action: "create" })).statusCode, 401);
+  assert.equal(
+    (await call({ action: "create" }, "", "https://other.test")).statusCode,
     403,
   );
-  assert.equal(
-    (await call("one", { op: "create", name: "Lunch", query: "kind=Delivery" }))
-      .status,
-    303,
+});
+test("two devices signed into the same Google account share views; a different account sees its own list", async () => {
+  const { call, signIn } = setup(),
+    one = await signIn("first"),
+    two = await signIn("second");
+  const saved = await call(
+    { action: "create", name: "Lunch", query: "kind=Delivery", revision: "" },
+    one,
   );
-  const key = [...objects.keys()][0],
-    id = key.split("/")[1];
-  assert.match(await (await call("one")).text(), /Lunch/);
-  assert.doesNotMatch(await (await call("two")).text(), /Lunch/);
-  assert.equal((await call("two", { op: "delete", id })).status, 404);
+  assert.equal(saved.statusCode, 200);
+  const item = saved.data.views[0],
+    rev = saved.data.revision;
+  const anotherDevice = await signIn("first");
   assert.equal(
-    (await call("two", { op: "rename", id, name: "Other" })).status,
+    (await call(undefined, anotherDevice)).data.views[0].id,
+    item.id,
+  );
+  assert.deepEqual((await call(undefined, two)).data.views, []);
+  assert.equal(
+    (await call({ action: "delete", id: item.id, revision: "" }, two))
+      .statusCode,
     404,
   );
   assert.equal(
-    (await call("one", { op: "rename", id, name: "Dinner" })).status,
-    303,
+    (
+      await call(
+        { action: "rename", id: item.id, name: "New", revision: "" },
+        one,
+      )
+    ).statusCode,
+    409,
   );
-  assert.match(await (await call("one")).text(), /Dinner/);
-  assert.equal((await call("one", { op: "delete", id })).status, 303);
-  assert.equal(objects.size, 0);
-});
-
-test("account navigation restores filters on the originating dashboard", async () => {
-  for (const [site, expected] of [
-    ["vercel", "https://burger-town-analytics.vercel.app/"],
-    ["pages", "https://samaym27.github.io/burger-town-analytics/"],
-    ["unknown", "https://samaym27.github.io/burger-town-analytics/"],
-  ]) {
-    const query = new URLSearchParams({ site, view: "kind=Delivery" });
-    const response = await api.fetch(
-      new Request("https://example.test/?" + query),
-      {},
-    );
-    const html = await response.text();
-    assert.ok(html.includes(expected + "?kind=Delivery"));
-    const signIn = html.match(/href="([^"]*signin-with-chatgpt[^"]*)"/)[1];
-    const returnTo = new URL(signIn, "https://example.test/").searchParams.get(
-      "return_to",
-    );
-    const afterSignIn = new URL(returnTo, "https://example.test/");
-    assert.equal(afterSignIn.searchParams.get("view"), "kind=Delivery");
-    assert.equal(
-      afterSignIn.searchParams.get("site"),
-      site === "vercel" ? "vercel" : "pages",
-    );
-  }
+  const updated = await call(
+    { action: "rename", id: item.id, name: "Evening", revision: rev },
+    one,
+  );
+  assert.equal(updated.data.views[0].name, "Evening");
+  assert.equal(
+    (
+      await call(
+        { action: "delete", id: item.id, revision: updated.data.revision },
+        anotherDevice,
+      )
+    ).data.views.length,
+    0,
+  );
+  assert.equal((await call({ action: "logout" }, one)).statusCode, 200);
+  assert.equal((await call(undefined, one)).data.user, null);
 });
