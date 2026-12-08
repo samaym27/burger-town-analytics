@@ -138,6 +138,12 @@ export default function SavedViews({ m }: { m: Manifest }) {
               );
             } catch (e) {
               setError((e as Error).message);
+              // A tab left open can outlive its sign-in nonce.
+              try {
+                setState(await request());
+              } catch {
+                setError("Could not reconnect. Refresh the page to sign in again.");
+              }
             } finally {
               setBusy(false);
             }
