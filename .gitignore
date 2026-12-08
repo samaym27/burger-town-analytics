@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.playwright/
+test-results/
+playwright-report/
+__pycache__/
+*.sqlite*
+*.xlsx
+.env*
+!.env.example
+.local/
