@@ -64,3 +64,29 @@ test("guest and two distinct owners can only operate within their own account", 
   assert.equal((await call("one", { op: "delete", id })).status, 303);
   assert.equal(objects.size, 0);
 });
+
+test("account navigation restores filters on the originating dashboard", async () => {
+  for (const [site, expected] of [
+    ["vercel", "https://burger-town-analytics.vercel.app/"],
+    ["pages", "https://samaym27.github.io/burger-town-analytics/"],
+    ["unknown", "https://samaym27.github.io/burger-town-analytics/"],
+  ]) {
+    const query = new URLSearchParams({ site, view: "kind=Delivery" });
+    const response = await api.fetch(
+      new Request("https://example.test/?" + query),
+      {},
+    );
+    const html = await response.text();
+    assert.ok(html.includes(expected + "?kind=Delivery"));
+    const signIn = html.match(/href="([^"]*signin-with-chatgpt[^"]*)"/)[1];
+    const returnTo = new URL(signIn, "https://example.test/").searchParams.get(
+      "return_to",
+    );
+    const afterSignIn = new URL(returnTo, "https://example.test/");
+    assert.equal(afterSignIn.searchParams.get("view"), "kind=Delivery");
+    assert.equal(
+      afterSignIn.searchParams.get("site"),
+      site === "vercel" ? "vercel" : "pages",
+    );
+  }
+});

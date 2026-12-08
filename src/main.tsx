@@ -134,8 +134,11 @@ function Dashboard({ m }: { m: Manifest }) {
         [Layers, "Line items", number(r.lines), "Matching records"],
       ] as const)
     : [];
-  const bookmark =
-    accounts + "?view=" + encodeURIComponent(encode(f, m).toString());
+  const accountQuery = new URLSearchParams({ view: encode(f, m).toString() });
+  if (location.origin === "https://burger-town-analytics.vercel.app") {
+    accountQuery.set("site", "vercel");
+  }
+  const bookmark = accounts + "?" + accountQuery.toString();
   return (
     <div className="app">
       <a className="skip" href="#overview">

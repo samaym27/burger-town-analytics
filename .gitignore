@@ -7,6 +7,5 @@ __pycache__/
 *.sqlite*
 *.xlsx
 .env*
-!.env.example
 .local/
-.vercel/
+.vercel
